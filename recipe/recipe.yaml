@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: conda-forge-metadata
-  version: "2026.9.10"
+  version: "2026.12.4"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://github.com/conda-forge/conda-forge-metadata/archive/refs/tags/${{ version }}.tar.gz
-  sha256: 9bee6e0c3e5f13bca62b4ce64b1472483f1ef83f9d2cc1a3987cb754d179a71c
+  sha256: dd21ecc0ec540c2c19927cc03cbc2bd11e756db4af3d9326d62126548a440fff
 
 build:
   number: 0
@@ -25,24 +25,21 @@ requirements:
     - setuptools-scm >=7
   run:
     - python >=${{ python_min }}
-    - deprecated
+    - conda-oci-mirror
+    - conda-package-streaming >=0.12.0
+    - packaging
     - requests
     - ruamel.yaml
     - typing-extensions
-    - conda-oci-mirror
-    - conda-package-streaming >=0.12.0
 
 tests:
   - python:
       imports:
         - conda_forge_metadata
-      python_version: ${{ python_min }}.*
-  - requirements:
-      run:
-        - pip
-        - python ${{ python_min }}.*
-    script:
-      - pip check
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+      pip_check: true
 
 about:
   summary: programatic access to conda-forge's metadata
